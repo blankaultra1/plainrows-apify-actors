@@ -1,0 +1,27 @@
+{
+    "actorSpecification": 1,
+    "fields": {},
+    "views": {
+        "awards": {
+            "title": "Awards",
+            "transformation": { "fields": ["awardId", "recipientName", "awardAmount", "awardingAgency", "awardingSubAgency", "awardType", "startDate", "endDate", "naicsCode", "placeOfPerformanceState", "description", "awardUrl"] },
+            "display": {
+                "component": "table",
+                "properties": {
+                    "awardId": { "label": "Award ID" },
+                    "recipientName": { "label": "Recipient" },
+                    "awardAmount": { "label": "Amount (USD)", "format": "number" },
+                    "awardingAgency": { "label": "Agency" },
+                    "awardingSubAgency": { "label": "Sub-agency" },
+                    "awardType": { "label": "Type" },
+                    "startDate": { "label": "Start" },
+                    "endDate": { "label": "End" },
+                    "naicsCode": { "label": "NAICS" },
+                    "placeOfPerformanceState": { "label": "State" },
+                    "description": { "label": "Description" },
+                    "awardUrl": { "label": "Link", "format": "link" }
+                }
+            }
+        }
+    }
+}

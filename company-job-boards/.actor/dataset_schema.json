@@ -1,0 +1,30 @@
+{
+    "actorSpecification": 1,
+    "fields": {},
+    "views": {
+        "jobs": {
+            "title": "Jobs",
+            "transformation": {
+                "fields": ["company", "title", "department", "location", "workplaceType", "employmentType", "salarySummary", "salaryMin", "salaryMax", "salaryCurrency", "postedAt", "source", "jobUrl"]
+            },
+            "display": {
+                "component": "table",
+                "properties": {
+                    "company": { "label": "Company" },
+                    "title": { "label": "Title" },
+                    "department": { "label": "Department" },
+                    "location": { "label": "Location" },
+                    "workplaceType": { "label": "Workplace" },
+                    "employmentType": { "label": "Type" },
+                    "salarySummary": { "label": "Pay" },
+                    "salaryMin": { "label": "Pay min", "format": "number" },
+                    "salaryMax": { "label": "Pay max", "format": "number" },
+                    "salaryCurrency": { "label": "Currency" },
+                    "postedAt": { "label": "Posted", "format": "date" },
+                    "source": { "label": "Platform" },
+                    "jobUrl": { "label": "Link", "format": "link" }
+                }
+            }
+        }
+    }
+}

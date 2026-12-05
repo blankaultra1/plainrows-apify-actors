@@ -1,0 +1,10 @@
+{
+    "_note": "Proposed pay-per-event setup. Entered in Apify Console (Actor > Publication > Monetization); this file is the record, the platform does not read it.",
+    "primaryEvent": "job",
+    "passPlatformUsageToUser": false,
+    "events": {
+        "apify-actor-start": { "title": "Actor start", "priceUsd": 0.00005, "note": "Apify's built-in start event, left at its default." },
+        "job": { "title": "Job", "description": "One job written to the dataset.", "priceUsd": 0.0015 }
+    },
+    "removeSyntheticEvents": ["apify-default-dataset-item"]
+}

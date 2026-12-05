@@ -1,0 +1,66 @@
+{
+    "title": "Company Job Boards: Greenhouse, Lever, Ashby",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "companies": {
+            "title": "Companies",
+            "type": "array",
+            "description": "Careers-page URLs (boards.greenhouse.io/acme, jobs.lever.co/acme, jobs.ashbyhq.com/acme), a platform and board name (greenhouse:acme, lever:acme, lever-eu:acme, ashby:acme), or just the board name (acme) to have the platform detected.",
+            "editor": "stringList",
+            "prefill": ["https://jobs.ashbyhq.com/ramp", "greenhouse:stripe", "lever:leverdemo"]
+        },
+        "titleKeywords": {
+            "title": "Title contains any of",
+            "type": "array",
+            "description": "Keep only jobs whose title contains at least one of these words or phrases. Not case-sensitive. Empty keeps every job.",
+            "editor": "stringList"
+        },
+        "locationKeywords": {
+            "title": "Location contains any of",
+            "type": "array",
+            "description": "Keep only jobs with a location matching at least one of these, for example \"New York\", \"Germany\" or \"Remote\". Empty keeps every job.",
+            "editor": "stringList"
+        },
+        "remoteOnly": {
+            "title": "Remote jobs only",
+            "type": "boolean",
+            "description": "Keep only jobs the company marks as remote.",
+            "default": false
+        },
+        "postedSince": {
+            "title": "Posted since",
+            "type": "string",
+            "description": "Keep only jobs posted on or after this date (YYYY-MM-DD). Use it on scheduled runs to pick up only what is new.",
+            "editor": "datepicker"
+        },
+        "maxJobsPerCompany": {
+            "title": "Max jobs per company",
+            "type": "integer",
+            "description": "You are charged per job returned, so this caps the cost per company. 0 means no cap.",
+            "default": 0,
+            "minimum": 0,
+            "maximum": 100000
+        },
+        "includeDescription": {
+            "title": "Include job description",
+            "type": "boolean",
+            "description": "Return the full description as plain text. Turn off for smaller, faster exports.",
+            "default": true
+        },
+        "includeGreenhousePay": {
+            "title": "Look up Greenhouse pay ranges",
+            "type": "boolean",
+            "description": "Greenhouse only publishes pay ranges one job at a time, so this makes one extra request per Greenhouse job and slows the run. Lever and Ashby salaries are always included.",
+            "default": false,
+            "sectionCaption": "Advanced"
+        },
+        "redactContacts": {
+            "title": "Remove emails and phone numbers from descriptions",
+            "type": "boolean",
+            "description": "Job posts sometimes include a recruiter's email or phone number. On by default.",
+            "default": true
+        }
+    },
+    "required": ["companies"]
+}

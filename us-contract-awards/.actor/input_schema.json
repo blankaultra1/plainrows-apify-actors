@@ -1,0 +1,104 @@
+{
+    "title": "US Federal Contract Awards (USAspending)",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "awardGroup": {
+            "title": "Award type",
+            "type": "string",
+            "description": "One group per run. Contracts are purchase orders, delivery orders, BPA calls and definitive contracts. IDVs are the contract vehicles themselves. Grants are grants and cooperative agreements.",
+            "editor": "select",
+            "default": "contracts",
+            "enum": [
+                "contracts",
+                "idvs",
+                "grants"
+            ],
+            "enumTitles": [
+                "Contracts",
+                "IDVs (contract vehicles)",
+                "Grants"
+            ]
+        },
+        "keywords": {
+            "title": "Keywords",
+            "type": "array",
+            "description": "Words or phrases to find in the award description and related fields, for example \"cybersecurity\" or \"janitorial services\". At least 3 characters each.",
+            "editor": "stringList",
+            "prefill": [
+                "cybersecurity"
+            ]
+        },
+        "recipients": {
+            "title": "Recipients",
+            "type": "array",
+            "description": "Company or organization names (or UEI numbers) that received the award. Use this to see what a competitor has won.",
+            "editor": "stringList"
+        },
+        "agencies": {
+            "title": "Awarding agencies",
+            "type": "array",
+            "description": "Full department or agency names as USAspending writes them, for example \"Department of Veterans Affairs\".",
+            "editor": "stringList"
+        },
+        "naicsCodes": {
+            "title": "NAICS codes",
+            "type": "array",
+            "description": "Industry codes, 2 to 6 digits, for example 541512. Contracts and IDVs only.",
+            "editor": "stringList"
+        },
+        "states": {
+            "title": "Place of performance (states)",
+            "type": "array",
+            "description": "Two-letter US state codes, for example NJ or TX.",
+            "editor": "stringList"
+        },
+        "dateFrom": {
+            "title": "From date",
+            "type": "string",
+            "description": "Start of the period (YYYY-MM-DD). Awards with activity in the period are returned, including long-running awards that started earlier. Defaults to 30 days before the end date (90 days for grants, which are reported later). Earliest is 2007-10-01.",
+            "editor": "datepicker"
+        },
+        "dateTo": {
+            "title": "To date",
+            "type": "string",
+            "description": "End of the period (YYYY-MM-DD). Defaults to today.",
+            "editor": "datepicker"
+        },
+        "minAmount": {
+            "title": "Minimum award amount (USD)",
+            "type": "integer",
+            "description": "Only awards worth at least this much.",
+            "minimum": 0
+        },
+        "maxAmount": {
+            "title": "Maximum award amount (USD)",
+            "type": "integer",
+            "description": "Only awards worth at most this much.",
+            "minimum": 0
+        },
+        "sortBy": {
+            "title": "Order",
+            "type": "string",
+            "description": "Which awards come first when the search has more results than your limit.",
+            "editor": "select",
+            "default": "amount",
+            "enum": [
+                "amount",
+                "startDate"
+            ],
+            "enumTitles": [
+                "Largest amount first",
+                "Latest start date first"
+            ]
+        },
+        "maxAwards": {
+            "title": "Max awards",
+            "type": "integer",
+            "description": "You are charged per award returned, so this caps the cost of a run. One search can return at most 10,000; narrow the dates or filters to reach more.",
+            "default": 500,
+            "minimum": 1,
+            "maximum": 10000
+        }
+    }
+}

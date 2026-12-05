@@ -1,0 +1,9 @@
+{
+    "_note": "Proposed pay-per-event setup; inside Z's $0.50-$5.00 per 1,000 band. This file is the record, the platform does not read it.",
+    "primaryEvent": "award",
+    "events": {
+        "apify-actor-start": { "title": "Actor start", "priceUsd": 0.00005 },
+        "award": { "title": "Award", "description": "One award written to the dataset.", "priceUsd": 0.0015 }
+    },
+    "removeSyntheticEvents": ["apify-default-dataset-item"]
+}
